@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SM KINGDOM V1</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background-color: #1a1a1a; color: white; text-align: center; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('13286.jpg') no-repeat center center/cover; opacity: 0.2; z-index: -1; }
+        .header { font-size: 3em; font-weight: bold; padding: 50px; }
+        .menu-btn { font-size: 30px; cursor: pointer; position: absolute; top: 20px; right: 20px; }
+        .nav-menu { display: none; background: #333; padding: 10px; position: absolute; top: 60px; right: 20px; border-radius: 5px; }
+        .section { display: none; padding: 20px; }
+        .active { display: block; }
+        .btn { display: block; width: 200px; margin: 10px auto; padding: 15px; background: #444; border: none; color: white; cursor: pointer; border-radius: 8px; }
+        .red-small { color: red; font-size: 0.8em; }
+        .discord-green { background: #2ecc71; padding: 20px; border-radius: 10px; display: inline-block; text-decoration: none; color: white; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="menu-btn" onclick="toggleNav()">☰</div>
+    <div id="nav" class="nav-menu">
+        <button class="btn" onclick="show('home')">الرئيسية</button>
+        <button class="btn" onclick="show('apply')">التفعيل</button>
+        <button class="btn" onclick="show('store')">المتجر</button>
+    </div>
+
+    <div class="header">SM KINGDOM V1</div>
+
+    <div id="home" class="section active">
+        <p> أفضل سيرفر حياه واقعيه ورول بلاي روبلوكس الي هو سيرفر الالتزام بالرول مهم ونحن لدينا طموح وهو نوصل للعالميه</p>
+        <a href="https://discord.gg/e53akT9V">سيرفر الديسكورد</a><br>
+        <button class="btn" onclick="show('staff')">طاقم الإدارة العليا</button>
+        <button class="btn" onclick="show('devs')">طاقم المطورين</button>
+        <button class="btn" onclick="show('jobs')">تقديم الوظائف</button>
+        <a href="https://discord.gg/e53akT9V" class="discord-green">الانضمام الى الديسكورد للتقديم</a>
+    </div>
+
+    <div id="staff" class="section">
+        <h3>طاقم الإدارة العليا</h3>
+        <p>OWNER: 3WFN <br><span class="red-small">Discord: 3WFN</span></p>
+        <p>CO OWNER: MORN <br><span class="red-small">Discord: abozaid_101</span></p>
+        <p>Co Owner: ice <br><span class="red-small">Discord: g.ox.</span></p>
+        <p>طاقم الإدارة: 72FN, ابو جبران, راكان, سامر عريشي, ابو قحط, AhMeD</p>
+    </div>
+
+    <div id="devs" class="section">
+        <h3>طاقم المطورين</h3>
+        <p>البروفيسور | 3zin, ابو قحط, MORGAN, Soul, سلطان, AhMeD, MORN, Leader, ice, TROXEN</p>
+    </div>
+
+    <div id="apply" class="section">
+        <form id="applyForm">
+            <!-- الأسئلة المطلوبة -->
+            <input type="text" placeholder="اسـمـك" required><br>
+            <input type="number" placeholder="عـمـرك" required><br>
+            <input type="text" placeholder="اسـم شخـصيتك" required><br>
+            <input type="number" placeholder="عـمر شـخـصـيـتـك" required><br>
+            <textarea placeholder="وصـف شخصـيتك لايـقل عن خمس سطور"></textarea><br>
+            <input type="text" placeholder="معنى VDM"><br>
+            <input type="text" placeholder="معنى RDM"><br>
+            <textarea placeholder="سؤال العسكري"></textarea><br>
+            <textarea placeholder="تحول الاستيقاف"></textarea><br>
+            <textarea placeholder="ثلاث سيارات حدوك"></textarea><br>
+            <button type="button" class="btn" onclick="send('https://discord.com/api/webhooks/1508279388817457185/PVcx6Ws_2K5Xln9RqtH67AjeNDHRkze3edvP0TnXQmUpR2s0ZU97D9bq4R2hfOg__36Z')">إرسال التفعيل</button>
+        </form>
+    </div>
+
+    <div id="store" class="section">
+        <div onclick="add('حزمة الجولد')"><h3>حزمة الجولد</h3><small>حزمة فيها مواتر ومميزات حلوه</small></div>
+        <div onclick="add('حزمة VIP')"><h3>حزمة VIP</h3><small>حزمة تتيح لك اشياء خاصه</small></div>
+        <div onclick="add('حزمة السيارات الخاصة')"><h3>حزمة السيارات الخاصة</h3><small>انشاء سياره خاصه فيك بتصميمك</small></div>
+        <button class="btn" onclick="checkout()">سلة الطلبات</button>
+    </div>
+
+    <footer>SM KINGDOM V1 - جميع الحقوق محفوظة</footer>
+
+    <script>
+        let cart = [];
+        function toggleNav() { let n = document.getElementById('nav'); n.style.display = (n.style.display === 'block') ? 'none' : 'block'; }
+        function show(id) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function add(item) { cart.push(item); alert(item + " تمت إضافتها للسلة"); }
+        function checkout() { alert('للدفع انتقل الى الديسكورد وافتح تكت متجر : ' + cart.join(', ')); window.open('https://discord.gg/e53akT9V'); }
+        function send(url) { fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({content: "طلب جديد من الموقع"})}); alert("تم الإرسال"); }
+    </script>
+</body>
+</html>
